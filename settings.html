@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — CINEGENIUS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B5CF6',
+        'on-primary': '#0B0D17',
+        'electric-violet': '#8B5CF6',
+        'on-electric-violet': '#0B0D17',
+        'electric-violet-tint': '#A078FF',
+        'electric-violet-deep': '#5516BE',
+        'cine-cyan': '#22D3EE',
+        'on-cine-cyan': '#0B0D17',
+        'cine-gold': '#F5C451',
+        'on-cine-gold': '#0B0D17',
+        'success': '#22C55E',
+        'on-success': '#0B0D17',
+        'error': '#FF5449',
+        'on-error': '#0B0D17',
+        'outline': '#5C5D70',
+        'outline-variant': '#2C2F42',
+        'dark-background': '#0B0D17',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B0D17',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container': '#15182A',
+        'dark-on-surface-container': '#F8FAFC',
+        'dark-surface-container-high': '#1D2135',
+        'dark-on-surface-container-high': '#F8FAFC',
+        'dark-on-surface-variant': '#A1A1AA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Fragment+Mono&amp;family=Hubot+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed Horizontal Top Navbar Only -->
+    <header class="sticky top-0 z-50 w-full h-16 bg-dark-surface-container/90 backdrop-blur-md border-b border-outline-variant">
+      <div class="w-full max-w-[1440px] mx-auto h-full px-6 flex items-center justify-between gap-4">
+        <a href="main_dashboard.html" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded bg-electric-violet flex items-center justify-center text-on-electric-violet">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">movie_filter</span>
+          </div>
+          <span class="font-headline text-title-lg text-dark-on-surface tracking-tight">CINEGENIUS</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+          <a href="main_dashboard.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="movie_intelligence_analysis.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">psychology</span>
+            <span>Analyse Movie</span>
+          </a>
+          <a href="genre_explorer.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">category</span>
+            <span>Genre Explorer</span>
+          </a>
+          <a href="similar_movie_discovery.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span>Similar Movies</span>
+          </a>
+          <a href="prediction_history.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span>History</span>
+          </a>
+          <a href="analytics_dashboard.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span>Analytics</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a href="settings.html" aria-current="page" aria-label="Settings" class="inline-flex items-center justify-center w-9 h-9 rounded bg-electric-violet text-on-electric-violet transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          </a>
+          <a href="settings.html" aria-label="User Profile" class="inline-flex items-center gap-2 pl-2 pr-3 py-1.5 rounded bg-dark-surface-container-high text-dark-on-surface border border-electric-violet transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-cine-cyan" aria-hidden="true">account_circle</span>
+            <span class="hidden sm:inline text-label-md">Arjun R.</span>
+          </a>
+          <button type="button" aria-label="Open Navigation Menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-dark-surface-container-high text-dark-on-surface border border-outline-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-Width Content -->
+    <main class="w-full max-w-[1440px] mx-auto px-6 py-6 flex flex-col gap-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-dark-on-surface">Settings &amp; Preferences</h1>
+          <p class="text-body-md text-dark-on-surface-variant mt-1">Configure interface language, Weka prediction thresholds, profile, and system details.</p>
+        </div>
+        <button type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-electric-violet text-on-electric-violet font-label text-label-lg hover:bg-electric-violet-tint transition-colors cursor-pointer self-start md:self-auto">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+          <span>Save Preferences</span>
+        </button>
+      </div>
+
+      <!-- Organized Settings Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column: Profile + Language & Theme -->
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          <!-- Profile Settings -->
+          <article class="bg-dark-surface-container border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-lg text-dark-on-surface">Profile Settings</h2>
+              <a href="../login/Login.html" class="text-label-sm text-error hover:underline">Sign Out</a>
+            </div>
+            <div class="flex items-center gap-4 pb-2 border-b border-outline-variant">
+              <div class="w-12 h-12 rounded-full bg-dark-surface-container-high border border-electric-violet flex items-center justify-center text-cine-cyan">
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">account_circle</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-title-md text-dark-on-surface">Arjun Ramanathan</h3>
+                <p class="text-body-md text-dark-on-surface-variant">arjun.raman@cinegenius.ai · Researcher</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="text-label-md text-dark-on-surface">Display Name</span>
+                <input type="text" value="Arjun Ramanathan" class="rounded bg-dark-surface-container-high border border-outline-variant px-3.5 py-2 text-body-md text-dark-on-surface focus:border-electric-violet focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="text-label-md text-dark-on-surface">Workspace Role</span>
+                <input type="text" value="ML Analyst" class="rounded bg-dark-surface-container-high border border-outline-variant px-3.5 py-2 text-body-md text-dark-on-surface focus:border-electric-violet focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              </label>
+            </div>
+          </article>
+
+          <!-- Language & Interface Preferences -->
+          <article class="bg-dark-surface-container border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-title-lg text-dark-on-surface">Language &amp; Theme Preferences</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="text-label-md text-dark-on-surface">Interface Language</span>
+                <select class="rounded bg-dark-surface-container-high border border-outline-variant px-3.5 py-2 text-body-md text-dark-on-surface focus:border-electric-violet focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="en" selected>English</option>
+                  <option value="ta">Tamil (தமிழ்)</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="text-label-md text-dark-on-surface">Default Storyline Input</span>
+                <select class="rounded bg-dark-surface-container-high border border-outline-variant px-3.5 py-2 text-body-md text-dark-on-surface focus:border-electric-violet focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="bilingual" selected>Tamil + English</option>
+                  <option value="ta">Tamil Only</option>
+                  <option value="en">English Only</option>
+                </select>
+              </label>
+            </div>
+            <div class="flex items-center justify-between p-3.5 rounded bg-dark-surface-container-high border border-outline-variant">
+              <div>
+                <span class="text-label-md text-dark-on-surface block">Cinematic Dark Theme</span>
+                <span class="text-label-sm text-dark-on-surface-variant">Midnight Navy (#0B0D17) + Electric Violet</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-electric-violet text-on-electric-violet text-label-sm font-semibold">Active</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Right Column: Prediction Settings + About CINEGENIUS -->
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          <!-- Prediction Settings -->
+          <article class="bg-dark-surface-container border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-title-lg text-dark-on-surface">Prediction Settings</h2>
+            <label class="flex flex-col gap-1.5">
+              <span class="text-label-md text-dark-on-surface">Primary Weka Classifier</span>
+              <select class="rounded bg-dark-surface-container-high border border-outline-variant px-3.5 py-2 text-body-md text-dark-on-surface focus:border-electric-violet focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="svm" selected>Support Vector Machine (Weka SMO)</option>
+                <option value="nb">Naive Bayes (Multinomial)</option>
+                <option value="ensemble">Hybrid Ensemble (SVM + Naive Bayes)</option>
+              </select>
+            </label>
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-label-md text-dark-on-surface">Multi-Genre Confidence Threshold</span>
+                <span class="font-mono text-mono-sm text-cine-cyan tabular-nums">35%</span>
+              </div>
+              <input type="range" min="10" max="90" value="35" aria-label="Confidence Threshold" class="w-full accent-electric-violet">
+            </div>
+            <label class="flex items-center justify-between p-3.5 rounded bg-dark-surface-container-high border border-outline-variant cursor-pointer">
+              <div>
+                <span class="text-label-md text-dark-on-surface block">Extract Top TF-IDF Keywords</span>
+                <span class="text-label-sm text-dark-on-surface-variant">Display storyline keyword weights on results screen</span>
+              </div>
+              <input type="checkbox" checked class="w-4 h-4 rounded text-electric-violet bg-dark-surface border-outline-variant focus:ring-electric-violet">
+            </label>
+          </article>
+
+          <!-- Application Information & About CINEGENIUS -->
+          <article class="bg-dark-surface-container border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-lg text-dark-on-surface">About CINEGENIUS</h2>
+              <span class="font-mono text-mono-sm text-cine-gold">v1.0.0</span>
+            </div>
+            <p class="text-body-md text-dark-on-surface-variant leading-relaxed">
+              CINEGENIUS — Smart Tamil Movie Genre Classification and Intelligence System. Built for commercial-grade storyline analysis using Java, Java Swing, Eclipse IDE, and the Weka Machine Learning Library.
+            </p>
+            <div class="grid grid-cols-2 gap-3 bg-dark-surface-container-high rounded p-4 border border-outline-variant text-label-sm">
+              <div class="flex flex-col gap-0.5">
+                <span class="text-dark-on-surface-variant">UI Framework</span>
+                <span class="font-mono text-dark-on-surface">Java Swing (CardLayout)</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="text-dark-on-surface-variant">ML Engine</span>
+                <span class="font-mono text-cine-cyan">Weka 3.8.6 + TF-IDF</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="text-dark-on-surface-variant">Dataset Format</span>
+                <span class="font-mono text-dark-on-surface">CSV / ARFF Corpus</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="text-dark-on-surface-variant">IDE Target</span>
+                <span class="font-mono text-dark-on-surface">Eclipse Java EE</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

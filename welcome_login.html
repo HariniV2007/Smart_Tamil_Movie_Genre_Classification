@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome &amp; Login — CINEGENIUS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B5CF6',
+        'on-primary': '#0B0D17',
+        'electric-violet': '#8B5CF6',
+        'on-electric-violet': '#0B0D17',
+        'electric-violet-tint': '#A078FF',
+        'electric-violet-deep': '#5516BE',
+        'cine-cyan': '#22D3EE',
+        'on-cine-cyan': '#0B0D17',
+        'cine-gold': '#F5C451',
+        'on-cine-gold': '#0B0D17',
+        'success': '#22C55E',
+        'on-success': '#0B0D17',
+        'error': '#FF5449',
+        'on-error': '#0B0D17',
+        'outline': '#5C5D70',
+        'outline-variant': '#2C2F42',
+        'dark-background': '#0B0D17',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B0D17',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container': '#15182A',
+        'dark-on-surface-container': '#F8FAFC',
+        'dark-surface-container-high': '#1D2135',
+        'dark-on-surface-container-high': '#F8FAFC',
+        'dark-on-surface-variant': '#A1A1AA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Fragment+Mono&amp;family=Hubot+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] w-full grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Cinematic Showcase Panel -->
+    <section class="lg:col-span-7 relative flex flex-col justify-between p-8 lg:p-12 overflow-hidden bg-dark-surface-container border-b lg:border-b-0 lg:border-r border-outline-variant">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFRe-JJ18cZrDvbhEyui8P0F394oESPe4Q-mAVvETNlHymAUqQinkfU8AF-zBDZL49zLg1lLJ8-4N4y-rNIxvzhKaiSa0mBpGVm9EnK3lqvezOrZSAmVsO2RH7Q39BkRhzVe4_4nzKn20K4t8Kx4DEl6PbfaPZai3Iqq6rzxG6DmoKwBYz2GVGlzQk4o7cLA6b1LjknSx56XA3juv_hsWfhSBVoS3922GR7jeN_d5rQmELhEClmmE_joGApjh1" alt="Cinematic Tamil film strips and neural network light collage" class="absolute inset-0 w-full h-full object-cover opacity-55">
+      <div class="absolute inset-0 bg-gradient-to-t from-dark-background via-dark-background/70 to-dark-background/40"></div>
+
+      <!-- Brand Header -->
+      <div class="relative z-10 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-md bg-electric-violet flex items-center justify-center text-on-electric-violet shadow-lg">
+          <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">movie_filter</span>
+        </div>
+        <div>
+          <span class="font-headline text-title-lg text-dark-on-surface tracking-tight block">CINEGENIUS</span>
+          <span class="font-mono text-mono-sm text-cine-cyan">WEKA ML ENGINE v3.8</span>
+        </div>
+      </div>
+
+      <!-- Hero Copy & Value Proposition -->
+      <div class="relative z-10 max-w-xl my-12 lg:my-0 flex flex-col gap-5">
+        <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-dark-surface-container-high/90 border border-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface">Tamil &amp; English Storyline Intelligence</span>
+        </div>
+        <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-dark-on-surface text-balance">
+          Discover the Story Behind Every Genre.
+        </h1>
+        <p class="text-body-lg text-dark-on-surface-variant text-pretty">
+          An AI-powered movie storyline classification workspace built for Tamil cinema—combining TF-IDF narrative extraction, Naive Bayes, and Support Vector Machines.
+        </p>
+
+        <!-- Compact Feature Pills -->
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-outline-variant/80">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-headline-md text-cine-gold tabular-nums">10</span>
+            <span class="text-label-sm text-dark-on-surface-variant">Cinema Genres</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-headline-md text-cine-cyan tabular-nums">91.4%</span>
+            <span class="text-label-sm text-dark-on-surface-variant">SVM Accuracy</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-headline-md text-electric-violet-tint tabular-nums">2,480</span>
+            <span class="text-label-sm text-dark-on-surface-variant">ARFF Storylines</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Tech Attribution -->
+      <div class="relative z-10 flex items-center justify-between text-label-sm text-dark-on-surface-variant">
+        <span>Java Swing Desktop Suite</span>
+        <span class="font-mono text-mono-sm">TF-IDF · Naive Bayes · SMO SVM</span>
+      </div>
+    </section>
+
+    <!-- Right Login Form Panel -->
+    <main class="lg:col-span-5 flex items-center justify-center p-8 lg:p-12 bg-dark-background">
+      <div class="w-full max-w-md bg-dark-surface-container border border-outline-variant rounded-lg p-8 shadow-2xl flex flex-col gap-6">
+        <div class="flex flex-col gap-1.5">
+          <h2 class="font-headline text-headline-md text-dark-on-surface">Sign in to Workspace</h2>
+          <p class="text-body-md text-dark-on-surface-variant">Access storyline analysis, Weka models, and saved predictions.</p>
+        </div>
+
+        <form action="main_dashboard.html" method="get" class="flex flex-col gap-5">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="text-label-md text-dark-on-surface">Username</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-dark-on-surface-variant text-[18px] absolute left-3.5 pointer-events-none">person</span>
+              <input type="text" value="arjun.raman" placeholder="Enter your username" class="w-full rounded bg-dark-surface-container-high border border-outline-variant pl-10 pr-3.5 py-2.5 text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-electric-violet focus:ring-1 focus:ring-electric-violet focus:outline-none transition-colors duration-state-change">
+            </div>
+          </label>
+
+          <!-- Password Field -->
+          <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="text-label-md text-dark-on-surface">Password</span>
+              <a href="#" class="text-label-sm text-cine-cyan hover:underline">Forgot password?</a>
+            </div>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-dark-on-surface-variant text-[18px] absolute left-3.5 pointer-events-none">lock</span>
+              <input type="password" value="••••••••••••" autocomplete="current-password" placeholder="Enter your password" class="w-full rounded bg-dark-surface-container-high border border-outline-variant pl-10 pr-3.5 py-2.5 text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-electric-violet focus:ring-1 focus:ring-electric-violet focus:outline-none transition-colors duration-state-change">
+            </div>
+          </label>
+
+          <div class="flex flex-col gap-3 pt-2">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-electric-violet text-on-electric-violet font-label hover:bg-electric-violet-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cine-cyan transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+              <span data-design-text-token="label-lg">Login to CINEGENIUS</span>
+            </button>
+
+            <div class="relative flex items-center py-1">
+              <div class="flex-grow border-t border-outline-variant"></div>
+              <span class="px-3 text-label-sm text-dark-on-surface-variant">or</span>
+              <div class="flex-grow border-t border-outline-variant"></div>
+            </div>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="main_dashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-dark-surface-container-high text-dark-on-surface border border-outline-variant font-label hover:border-electric-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cine-cyan transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-cine-cyan" aria-hidden="true">explore</span>
+              <span data-design-text-token="label-lg">Continue as Guest</span>
+            </a>
+          </div>
+        </form>
+
+        <div class="pt-4 border-t border-outline-variant flex items-center justify-between text-label-sm text-dark-on-surface-variant">
+          <span>Dataset: <span class="font-mono text-dark-on-surface">tamil_cinema.arff</span></span>
+          <span class="inline-flex items-center gap-1.5 text-success">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            Model Ready
+          </span>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

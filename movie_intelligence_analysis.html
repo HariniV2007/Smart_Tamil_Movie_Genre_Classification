@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Intelligence Analysis — CINEGENIUS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B5CF6',
+        'on-primary': '#0B0D17',
+        'electric-violet': '#8B5CF6',
+        'on-electric-violet': '#0B0D17',
+        'electric-violet-tint': '#A078FF',
+        'electric-violet-deep': '#5516BE',
+        'cine-cyan': '#22D3EE',
+        'on-cine-cyan': '#0B0D17',
+        'cine-gold': '#F5C451',
+        'on-cine-gold': '#0B0D17',
+        'success': '#22C55E',
+        'on-success': '#0B0D17',
+        'error': '#FF5449',
+        'on-error': '#0B0D17',
+        'outline': '#5C5D70',
+        'outline-variant': '#2C2F42',
+        'dark-background': '#0B0D17',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B0D17',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container': '#15182A',
+        'dark-on-surface-container': '#F8FAFC',
+        'dark-surface-container-high': '#1D2135',
+        'dark-on-surface-container-high': '#F8FAFC',
+        'dark-on-surface-variant': '#A1A1AA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Fragment+Mono&amp;family=Hubot+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed Horizontal Top Navbar Only -->
+    <header class="sticky top-0 z-50 w-full h-16 bg-dark-surface-container/90 backdrop-blur-md border-b border-outline-variant">
+      <div class="w-full max-w-[1440px] mx-auto h-full px-6 flex items-center justify-between gap-4">
+        <a href="main_dashboard.html" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded bg-electric-violet flex items-center justify-center text-on-electric-violet">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">movie_filter</span>
+          </div>
+          <span class="font-headline text-title-lg text-dark-on-surface tracking-tight">CINEGENIUS</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+          <a href="main_dashboard.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="movie_intelligence_analysis.html" aria-current="page" class="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-electric-violet text-on-electric-violet font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">psychology</span>
+            <span>Analyse Movie</span>
+          </a>
+          <a href="genre_explorer.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">category</span>
+            <span>Genre Explorer</span>
+          </a>
+          <a href="similar_movie_discovery.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span>Similar Movies</span>
+          </a>
+          <a href="prediction_history.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span>History</span>
+          </a>
+          <a href="analytics_dashboard.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span>Analytics</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a href="settings.html" aria-label="Settings" class="inline-flex items-center justify-center w-9 h-9 rounded bg-dark-surface-container-high text-dark-on-surface-variant border border-outline-variant hover:text-dark-on-surface hover:border-electric-violet transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          </a>
+          <a href="settings.html" aria-label="User Profile" class="inline-flex items-center gap-2 pl-2 pr-3 py-1.5 rounded bg-dark-surface-container-high text-dark-on-surface border border-outline-variant hover:border-electric-violet transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-cine-cyan" aria-hidden="true">account_circle</span>
+            <span class="hidden sm:inline text-label-md">Arjun R.</span>
+          </a>
+          <button type="button" aria-label="Open Navigation Menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-dark-surface-container-high text-dark-on-surface border border-outline-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Full-Width Content -->
+    <main class="w-full max-w-[1440px] mx-auto px-6 py-6 flex flex-col gap-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-dark-on-surface">Movie Intelligence Analysis</h1>
+          <p class="text-body-md text-dark-on-surface-variant mt-1">Classify Tamil or English movie storylines using TF-IDF feature extraction and Weka ML.</p>
+        </div>
+        <button type="button" onclick="loadSampleStoryline()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-dark-surface-container-high text-dark-on-surface border border-outline-variant font-label hover:border-cine-cyan transition-colors duration-state-change cursor-pointer self-start md:self-auto">
+          <span class="material-symbols-outlined text-[18px] text-cine-cyan" aria-hidden="true">auto_fix_high</span>
+          <span data-design-text-token="label-lg">Load Sample Storyline</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Spacious Storyline Input Workspace -->
+        <form action="ai_genre_prediction_results.html" method="get" class="lg:col-span-8 bg-dark-surface-container border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <!-- Movie Title -->
+            <label class="md:col-span-6 flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="text-label-md text-dark-on-surface">Movie Title</span>
+              <input id="movieTitleInput" type="text" value="Vikram" placeholder="Enter movie title (e.g., Vikram, Leo, Ratsasan)" class="w-full rounded bg-dark-surface-container-high border border-outline-variant px-3.5 py-2.5 text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-electric-violet focus:ring-1 focus:ring-electric-violet focus:outline-none">
+            </label>
+
+            <!-- Language Selector -->
+            <label class="md:col-span-3 flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="text-label-md text-dark-on-surface">Storyline Language</span>
+              <select class="w-full rounded bg-dark-surface-container-high border border-outline-variant px-3.5 py-2.5 text-body-md text-dark-on-surface focus:border-electric-violet focus:ring-1 focus:ring-electric-violet focus:outline-none">
+                <option value="en" selected>English (Tamil Cinema)</option>
+                <option value="ta">Tamil (தமிழ்)</option>
+              </select>
+            </label>
+
+            <!-- Optional Release Year -->
+            <label class="md:col-span-3 flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="text-label-md text-dark-on-surface">Release Year (Optional)</span>
+              <input id="releaseYearInput" type="number" value="2022" placeholder="e.g., 2022" class="w-full rounded bg-dark-surface-container-high border border-outline-variant px-3.5 py-2.5 text-body-md text-dark-on-surface font-mono tabular-nums placeholder:text-dark-on-surface-variant focus:border-electric-violet focus:ring-1 focus:ring-electric-violet focus:outline-none">
+            </label>
+          </div>
+
+          <!-- Spacious Storyline Text Area -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <label for="storylineInput" class="text-label-md text-dark-on-surface">Movie Storyline / Plot Synopsis</label>
+              <span id="charCounter" class="font-mono text-mono-sm text-cine-cyan tabular-nums">342 / 3000 characters</span>
+            </div>
+            <textarea id="storylineInput" rows="11" oninput="updateCharCount()" placeholder="Paste or type the full movie storyline here for TF-IDF narrative pattern extraction..." class="w-full rounded bg-dark-surface-container-high border border-outline-variant p-4 text-body-lg text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-electric-violet focus:ring-1 focus:ring-electric-violet focus:outline-none leading-relaxed">A special black-ops investigator is assigned to track down a masked vigilante group targeting corrupt narcotics officers in Chennai. As the undercover mission deepens, he uncovers a massive drug syndicate led by a ruthless kingpin, triggering a high-stakes tactical war across docks, safehouses, and secret bunkers.</textarea>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-outline-variant">
+            <button type="button" onclick="clearForm()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-dark-surface-container-high text-dark-on-surface-variant border border-outline-variant hover:text-dark-on-surface hover:border-outline transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">backspace</span>
+              <span data-design-text-token="label-lg">Clear</span>
+            </button>
+
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-6 py-2.5 rounded bg-electric-violet text-on-electric-violet font-label hover:bg-electric-violet-tint transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">neurology</span>
+              <span data-design-text-token="label-lg">Analyse Movie</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Right Info & Pipeline Panel -->
+        <aside class="lg:col-span-4 flex flex-col gap-5">
+          <!-- Required Information Card -->
+          <article class="bg-dark-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-cine-cyan text-[22px]" aria-hidden="true">info</span>
+              <h2 class="font-headline text-title-lg text-dark-on-surface">How CINEGENIUS Works</h2>
+            </div>
+            <p class="text-body-md text-dark-on-surface-variant leading-relaxed">
+              Enter a movie storyline and let CINEGENIUS analyse its narrative patterns to identify possible genres.
+            </p>
+            <div class="bg-dark-surface-container-high rounded p-3.5 border border-outline-variant flex flex-col gap-2 text-label-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-dark-on-surface-variant">1. Tokenization &amp; Stopwords</span>
+                <span class="font-mono text-cine-cyan">Tamil / EN</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-dark-on-surface-variant">2. Feature Extraction</span>
+                <span class="font-mono text-electric-violet-tint">TF-IDF Matrix</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-dark-on-surface-variant">3. Multi-Label Classifier</span>
+                <span class="font-mono text-cine-gold">Weka SVM + NB</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Quick Sample Presets -->
+          <article class="bg-dark-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+            <h2 class="font-headline text-title-md text-dark-on-surface">Sample Tamil Storylines</h2>
+            <button type="button" onclick="loadPreset(&#39;Ratsasan&#39;, 2018, &#39;An aspiring filmmaker joins the police force after his father’s death and hunts a calculating serial killer targeting schoolgirls across Chennai through forensic clues and psychological profiling.&#39;)" class="text-left p-3 rounded bg-dark-surface-container-high border border-outline-variant hover:border-electric-violet transition-colors cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-dark-on-surface">Ratsasan (2018)</span>
+                <span class="text-label-sm text-cine-cyan">Crime / Thriller</span>
+              </div>
+              <p class="text-label-sm text-dark-on-surface-variant mt-1">Forensic investigation &amp; serial killer mystery</p>
+            </button>
+
+            <button type="button" onclick="loadPreset(&#39;Love Today&#39;, 2022, &#39;Two young lovers in Chennai are challenged by the bride’s father to exchange their smartphones for twenty-four hours before marriage, sparking hilarious misunderstandings and emotional truths.&#39;)" class="text-left p-3 rounded bg-dark-surface-container-high border border-outline-variant hover:border-electric-violet transition-colors cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-dark-on-surface">Love Today (2022)</span>
+                <span class="text-label-sm text-cine-gold">Romance / Comedy</span>
+              </div>
+              <p class="text-label-sm text-dark-on-surface-variant mt-1">Modern relationship comedy &amp; phone swap twist</p>
+            </button>
+          </article>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function updateCharCount() {
+      const len = document.getElementById('storylineInput').value.length;
+      document.getElementById('charCounter').textContent = len + ' / 3000 characters';
+    }
+    function clearForm() {
+      document.getElementById('movieTitleInput').value = '';
+      document.getElementById('releaseYearInput').value = '';
+      document.getElementById('storylineInput').value = '';
+      updateCharCount();
+    }
+    function loadPreset(title, year, plot) {
+      document.getElementById('movieTitleInput').value = title;
+      document.getElementById('releaseYearInput').value = year;
+      document.getElementById('storylineInput').value = plot;
+      updateCharCount();
+    }
+    function loadSampleStoryline() {
+      loadPreset('Kaithi', 2019, 'Released from prison after ten years, a reformed father agrees to drive a truckload of poisoned police officers to a hospital through a single dark night while ambushed by a cartel.');
+    }
+    updateCharCount();
+  </script>
+
+
+</body></html>

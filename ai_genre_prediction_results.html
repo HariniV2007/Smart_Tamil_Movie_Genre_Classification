@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Genre Prediction Results — CINEGENIUS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B5CF6',
+        'on-primary': '#0B0D17',
+        'electric-violet': '#8B5CF6',
+        'on-electric-violet': '#0B0D17',
+        'electric-violet-tint': '#A078FF',
+        'electric-violet-deep': '#5516BE',
+        'cine-cyan': '#22D3EE',
+        'on-cine-cyan': '#0B0D17',
+        'cine-gold': '#F5C451',
+        'on-cine-gold': '#0B0D17',
+        'success': '#22C55E',
+        'on-success': '#0B0D17',
+        'error': '#FF5449',
+        'on-error': '#0B0D17',
+        'outline': '#5C5D70',
+        'outline-variant': '#2C2F42',
+        'dark-background': '#0B0D17',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B0D17',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container': '#15182A',
+        'dark-on-surface-container': '#F8FAFC',
+        'dark-surface-container-high': '#1D2135',
+        'dark-on-surface-container-high': '#F8FAFC',
+        'dark-on-surface-variant': '#A1A1AA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Fragment+Mono&amp;family=Hubot+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed Horizontal Top Navbar Only -->
+    <header class="sticky top-0 z-50 w-full h-16 bg-dark-surface-container/90 backdrop-blur-md border-b border-outline-variant">
+      <div class="w-full max-w-[1440px] mx-auto h-full px-6 flex items-center justify-between gap-4">
+        <a href="main_dashboard.html" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded bg-electric-violet flex items-center justify-center text-on-electric-violet">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">movie_filter</span>
+          </div>
+          <span class="font-headline text-title-lg text-dark-on-surface tracking-tight">CINEGENIUS</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+          <a href="main_dashboard.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="movie_intelligence_analysis.html" aria-current="page" class="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-electric-violet text-on-electric-violet font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">psychology</span>
+            <span>Analyse Movie</span>
+          </a>
+          <a href="genre_explorer.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">category</span>
+            <span>Genre Explorer</span>
+          </a>
+          <a href="similar_movie_discovery.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span>Similar Movies</span>
+          </a>
+          <a href="prediction_history.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span>History</span>
+          </a>
+          <a href="analytics_dashboard.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span>Analytics</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a href="settings.html" aria-label="Settings" class="inline-flex items-center justify-center w-9 h-9 rounded bg-dark-surface-container-high text-dark-on-surface-variant border border-outline-variant hover:text-dark-on-surface hover:border-electric-violet transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          </a>
+          <a href="settings.html" aria-label="User Profile" class="inline-flex items-center gap-2 pl-2 pr-3 py-1.5 rounded bg-dark-surface-container-high text-dark-on-surface border border-outline-variant hover:border-electric-violet transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-cine-cyan" aria-hidden="true">account_circle</span>
+            <span class="hidden sm:inline text-label-md">Arjun R.</span>
+          </a>
+          <button type="button" aria-label="Open Navigation Menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-dark-surface-container-high text-dark-on-surface border border-outline-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-Width Content -->
+    <main class="w-full max-w-[1440px] mx-auto px-6 py-6 flex flex-col gap-6">
+
+      <!-- Top Result Header & Action Buttons -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container border border-success text-success text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            Classification Complete
+          </span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Inference: 142ms · Weka SMO SVM</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="movie_intelligence_analysis.html" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-dark-surface-container-high text-dark-on-surface border border-outline-variant hover:border-electric-violet text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span>Analyse Another Movie</span>
+          </a>
+          <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-dark-surface-container-high text-dark-on-surface border border-outline-variant hover:border-success text-label-md transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">bookmark_add</span>
+            <span>Save Result</span>
+          </button>
+          <a href="similar_movie_discovery.html" class="inline-flex items-center gap-2 px-5 py-2 rounded bg-electric-violet text-on-electric-violet font-label text-label-md hover:bg-electric-violet-tint transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span>View Similar Movies</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Primary Prediction Hero Banner -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <article class="lg:col-span-8 bg-dark-surface-container border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-5">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="text-label-sm text-cine-cyan font-mono">MOVIE STORYLINE PREDICTION</span>
+              <h1 class="font-headline text-headline-lg text-dark-on-surface">Vikram (2022)</h1>
+              <p class="text-body-md text-dark-on-surface-variant max-w-2xl leading-relaxed">
+                A special black-ops investigator is assigned to track down a masked vigilante group targeting corrupt narcotics officers in Chennai, uncovering a massive drug syndicate and triggering a high-stakes tactical war.
+              </p>
+            </div>
+            <!-- Prominent Primary Predicted Genre -->
+            <div class="shrink-0 bg-dark-surface-container-high border border-electric-violet rounded-md px-5 py-4 flex flex-col items-center justify-center text-center min-w-[170px]">
+              <span class="text-label-sm text-cine-gold font-semibold">Primary Genre</span>
+              <span class="font-headline text-headline-lg text-dark-on-surface mt-1">Action</span>
+              <span class="font-mono text-title-lg text-electric-violet-tint tabular-nums mt-0.5">92.0%</span>
+            </div>
+          </div>
+
+          <!-- Multi-Genre Confidence Progress Bars -->
+          <div class="flex flex-col gap-3.5 pt-4 border-t border-outline-variant">
+            <h2 class="font-headline text-title-md text-dark-on-surface">Multi-Genre Confidence Breakdown</h2>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-label-md">
+                <span class="text-dark-on-surface font-semibold">Action</span>
+                <span class="font-mono text-cine-gold tabular-nums">92%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-electric-violet" style="width: 92%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-label-md">
+                <span class="text-dark-on-surface">Thriller</span>
+                <span class="font-mono text-cine-cyan tabular-nums">86%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-cine-cyan" style="width: 86%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-label-md">
+                <span class="text-dark-on-surface">Crime</span>
+                <span class="font-mono text-cine-gold tabular-nums">71%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-cine-gold" style="width: 71%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-label-md">
+                <span class="text-dark-on-surface-variant">Drama</span>
+                <span class="font-mono text-dark-on-surface-variant tabular-nums">38%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-outline" style="width: 38%;"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Genre Probability Chart -->
+        <article class="lg:col-span-4 bg-dark-surface-container border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+          <div>
+            <h2 class="font-headline text-title-lg text-dark-on-surface">Genre Probability Chart</h2>
+            <p class="text-label-sm text-dark-on-surface-variant">SVM Decision Margin Scores</p>
+          </div>
+          <svg viewBox="0 0 320 220" class="w-full h-52" role="img" aria-label="Genre probability horizontal chart">
+            <text x="10" y="34" fill="#F8FAFC" font-size="12" font-weight="600">Action</text>
+            <rect x="76" y="20" width="202" height="18" rx="4" fill="#8B5CF6"></rect>
+            <text x="286" y="34" fill="#F5C451" font-size="12" font-family="Fragment Mono, monospace">92%</text>
+
+            <text x="10" y="76" fill="#F8FAFC" font-size="12">Thriller</text>
+            <rect x="76" y="62" width="189" height="18" rx="4" fill="#22D3EE"></rect>
+            <text x="273" y="76" fill="#22D3EE" font-size="12" font-family="Fragment Mono, monospace">86%</text>
+
+            <text x="10" y="118" fill="#F8FAFC" font-size="12">Crime</text>
+            <rect x="76" y="104" width="156" height="18" rx="4" fill="#F5C451"></rect>
+            <text x="240" y="118" fill="#F5C451" font-size="12" font-family="Fragment Mono, monospace">71%</text>
+
+            <text x="10" y="160" fill="#A1A1AA" font-size="12">Drama</text>
+            <rect x="76" y="146" width="84" height="18" rx="4" fill="#5C5D70"></rect>
+            <text x="168" y="160" fill="#A1A1AA" font-size="12" font-family="Fragment Mono, monospace">38%</text>
+
+            <text x="10" y="202" fill="#A1A1AA" font-size="12">Mystery</text>
+            <rect x="76" y="188" width="48" height="18" rx="4" fill="#2C2F42"></rect>
+            <text x="132" y="202" fill="#A1A1AA" font-size="12" font-family="Fragment Mono, monospace">22%</text>
+          </svg>
+        </article>
+      </section>
+
+      <!-- Bottom Row: Important Keywords + Keyword Explanation + Model Info -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Important Storyline Keywords -->
+        <article class="lg:col-span-4 bg-dark-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-dark-on-surface">Important Keywords</h2>
+            <span class="font-mono text-mono-sm text-cine-cyan">TF-IDF Weights</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full bg-dark-surface-container-high border border-electric-violet text-dark-on-surface font-mono text-mono-sm">black-ops (0.41)</span>
+            <span class="px-3 py-1.5 rounded-full bg-dark-surface-container-high border border-cine-cyan text-dark-on-surface font-mono text-mono-sm">vigilante (0.37)</span>
+            <span class="px-3 py-1.5 rounded-full bg-dark-surface-container-high border border-cine-gold text-dark-on-surface font-mono text-mono-sm">syndicate (0.34)</span>
+            <span class="px-3 py-1.5 rounded-full bg-dark-surface-container-high border border-outline-variant text-dark-on-surface font-mono text-mono-sm">narcotics (0.29)</span>
+            <span class="px-3 py-1.5 rounded-full bg-dark-surface-container-high border border-outline-variant text-dark-on-surface font-mono text-mono-sm">tactical war (0.26)</span>
+            <span class="px-3 py-1.5 rounded-full bg-dark-surface-container-high border border-outline-variant text-dark-on-surface font-mono text-mono-sm">undercover (0.23)</span>
+          </div>
+        </article>
+
+        <!-- Keyword Contribution Explanation -->
+        <article class="lg:col-span-4 bg-dark-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <h2 class="font-headline text-title-lg text-dark-on-surface">Keyword Contribution</h2>
+          <p class="text-body-md text-dark-on-surface-variant leading-relaxed">
+            High TF-IDF weights on <span class="text-dark-on-surface font-medium">black-ops</span> and <span class="text-dark-on-surface font-medium">tactical war</span> strongly activated the <span class="text-electric-violet-tint font-medium">Action</span> hyperplane, while <span class="text-dark-on-surface font-medium">undercover</span> and <span class="text-dark-on-surface font-medium">syndicate</span> elevated <span class="text-cine-cyan font-medium">Thriller</span> and <span class="text-cine-gold font-medium">Crime</span> probabilities.
+          </p>
+        </article>
+
+        <!-- Model Information -->
+        <article class="lg:col-span-4 bg-dark-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <h2 class="font-headline text-title-lg text-dark-on-surface">Model Information</h2>
+          <div class="grid grid-cols-2 gap-3 bg-dark-surface-container-high rounded p-3.5 border border-outline-variant text-label-sm">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-dark-on-surface-variant">Algorithm</span>
+              <span class="font-mono text-dark-on-surface">Weka SMO (SVM)</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="text-dark-on-surface-variant">Secondary Check</span>
+              <span class="font-mono text-dark-on-surface">Naive Bayes</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="text-dark-on-surface-variant">Feature Vector</span>
+              <span class="font-mono text-cine-cyan">TF-IDF (1,200)</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="text-dark-on-surface-variant">Status</span>
+              <span class="font-mono text-success">Verified</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>
